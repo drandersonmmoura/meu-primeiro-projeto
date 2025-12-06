@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Primeira Automação</title>
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #222; /* Fundo escuro */
+            color: white; /* Letra branca */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* Altura total da tela */
+            margin: 0;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            background-color: #007acc; /* Azul do VS Code */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.2s; /* Animação suave */
+        }
+
+        button:hover {
+            transform: scale(1.1); /* Aumenta um pouco ao passar o mouse */
+            background-color: #005f9e;
+        }
+
+        #contador {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Contador de Cliques</h1>
+    <div id="contador">0</div>
+    <button onclick="incrementar()">Clique em mim!</button>
+
+    <script>
+        // 1. Criamos uma variável para guardar o número
+        let numeroAtual = 0;
+
+        // 2. Esta é a função que o botão chama quando clicado
+        function incrementar() {
+            // Aumenta o valor da variável
+            numeroAtual = numeroAtual + 1;
+
+            // Busca o elemento na tela pelo ID e troca o texto
+            document.getElementById("contador").innerText = numeroAtual;
+
+            // Lógica extra: Se chegar a 10, muda a cor!
+            if (numeroAtual === 10) {
+                document.body.style.backgroundColor = "#2ecc71"; // Verde Sucesso
+                alert("Parabéns! Você atingiu a meta de 10!");
+            }
+        }
+    </script>
+
+</body>
+</html>
